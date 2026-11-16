@@ -653,6 +653,7 @@ const hdProcessingModeEl = document.getElementById('hd-processing-mode') as HTML
 const transcodeProfileEl = document.getElementById('transcode-profile') as HTMLSelectElement;
 const moreInfoToggleBtn = document.getElementById('more-info-toggle') as HTMLButtonElement;
 const visibilityBtn = document.getElementById('visibility-btn') as HTMLButtonElement;
+const settingsPanelEpgEl = document.getElementById('settings-panel-epg')!;
 const diagnosticsBtn = document.getElementById('diagnostics-btn') as HTMLButtonElement;
 const diagnosticsModal = document.getElementById('diagnostics-modal')!;
 const diagnosticsCloseBtn = document.getElementById('diagnostics-close') as HTMLButtonElement;
@@ -837,6 +838,7 @@ const updateResumePlayButton = () => {
 
 const updateAdminActionState = () => {
   const isAdmin = currentAuthUser?.role === 'admin';
+  settingsPanelEpgEl.hidden = !isAdmin;
   moreInfoToggleBtn.hidden = !isAdmin;
   adminBtn.hidden = !isAdmin;
   diagnosticsBtn.hidden = !isAdmin;
@@ -845,6 +847,8 @@ const updateAdminActionState = () => {
   adminRestoreUserBtn.disabled = !isAdmin || !selectedAdminUserId;
   adminDeleteUserBtn.disabled = !isAdmin || !selectedAdminUserId;
   if (!isAdmin) {
+    epgSettingsModal.hidden = true;
+    stopEpgStatusPolling();
     adminModal.hidden = true;
     diagnosticsModal.hidden = true;
     hideAdminTokenOutput();
@@ -2854,6 +2858,7 @@ const refreshEpg = async () => {
 };
 
 epgSettingsBtn.addEventListener('click', () => {
+  if (currentAuthUser?.role !== 'admin') return;
   reopenSettingsAfterSubModalClose = !settingsModal.hidden;
   settingsModal.hidden = true;
   epgSettingsModal.hidden = false;

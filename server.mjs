@@ -2381,6 +2381,15 @@ createServer(async (req, res) => {
     }
 
     if (method === 'POST' && path === '/epg/configure') {
+      const authContext = findAuthContext(req);
+      if (!authContext) {
+        respond(res, 401, JSON.stringify({ error: 'Authentication required' }), 'application/json; charset=utf-8');
+        return;
+      }
+      if (authContext.user.role !== 'admin') {
+        respond(res, 403, JSON.stringify({ error: 'Admin access required' }), 'application/json; charset=utf-8');
+        return;
+      }
       try {
         const config = await readJsonBody(req);
         if (config.sourceUrl !== undefined) {
@@ -2395,6 +2404,15 @@ createServer(async (req, res) => {
     }
 
     if (method === 'POST' && path === '/epg/iptv-org/apply') {
+      const authContext = findAuthContext(req);
+      if (!authContext) {
+        respond(res, 401, JSON.stringify({ error: 'Authentication required' }), 'application/json; charset=utf-8');
+        return;
+      }
+      if (authContext.user.role !== 'admin') {
+        respond(res, 403, JSON.stringify({ error: 'Admin access required' }), 'application/json; charset=utf-8');
+        return;
+      }
       try {
         const config = await readJsonBody(req);
         const result = await applyIptvOrgChannelList(config.path);
@@ -2425,6 +2443,15 @@ createServer(async (req, res) => {
     }
 
     if (method === 'POST' && path === '/epg/sidecar/rebuild') {
+      const authContext = findAuthContext(req);
+      if (!authContext) {
+        respond(res, 401, JSON.stringify({ error: 'Authentication required' }), 'application/json; charset=utf-8');
+        return;
+      }
+      if (authContext.user.role !== 'admin') {
+        respond(res, 403, JSON.stringify({ error: 'Admin access required' }), 'application/json; charset=utf-8');
+        return;
+      }
       try {
         const result = await restartEpgSidecar();
         respond(
@@ -2449,6 +2476,15 @@ createServer(async (req, res) => {
     }
 
     if (method === 'POST' && path === '/epg/refresh') {
+      const authContext = findAuthContext(req);
+      if (!authContext) {
+        respond(res, 401, JSON.stringify({ error: 'Authentication required' }), 'application/json; charset=utf-8');
+        return;
+      }
+      if (authContext.user.role !== 'admin') {
+        respond(res, 403, JSON.stringify({ error: 'Admin access required' }), 'application/json; charset=utf-8');
+        return;
+      }
       if (!epgSourceUrl) {
         respond(res, 400, JSON.stringify({ error: 'EPG not configured' }), 'application/json; charset=utf-8');
         return;

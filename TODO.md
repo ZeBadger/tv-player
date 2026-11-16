@@ -48,9 +48,12 @@ Definition of done:
 
 - [x] Add configurable concurrent stream capacity to support multi-user viewing based on tuner count.
 - [x] Add selectable transcode profiles (quality, balanced, low bandwidth).
+- [ ] Make the channel search also match now and next program descriptions.
+- [ ] Add favourite shows with filter to display channels that have them on air.
 - [ ] Add adaptive retry policy based on known error categories.
 - [ ] Add a lightweight diagnostics page that surfaces server stream metrics.
 - [ ] Add optional tuner-thrash protection when channels are switched rapidly.
+- [x] Remove options for users to mess around with EPG settings.
 
 Definition of done:
 
